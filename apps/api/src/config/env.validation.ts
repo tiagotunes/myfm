@@ -2,12 +2,14 @@ export function validateEnvironment(
   config: Record<string, unknown>,
 ): Record<string, unknown> {
   const nodeEnvValue = config.NODE_ENV;
-  const nodeEnv = nodeEnvValue ?? 'development';
+  const nodeEnv = nodeEnvValue ?? 'local';
 
-  const allowedEnvironments = ['development', 'test', 'production'];
+  const allowedEnvironments = ['local', 'development', 'test', 'production'];
 
   if (typeof nodeEnv !== 'string' || !allowedEnvironments.includes(nodeEnv)) {
-    throw new Error('NODE_ENV must be development, test, or production.');
+    throw new Error(
+      'NODE_ENV must be local, development, test, or production.',
+    );
   }
 
   const portValue = config.PORT ?? '3000';

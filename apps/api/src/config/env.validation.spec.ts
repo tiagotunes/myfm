@@ -1,10 +1,10 @@
-import { validateEnvironment } from './env.validation';
+import { validateEnvironment } from './env.validation.js';
 
 describe('validateEnvironment', () => {
   it('should apply default values when optional variables are missing', () => {
     const result = validateEnvironment({});
 
-    expect(result.NODE_ENV).toBe('development');
+    expect(result.NODE_ENV).toBe('local');
     expect(result.PORT).toBe(3000);
   });
 
@@ -24,7 +24,7 @@ describe('validateEnvironment', () => {
       validateEnvironment({
         NODE_ENV: 'staging',
       }),
-    ).toThrow('NODE_ENV must be development, test, or production.');
+    ).toThrow('NODE_ENV must be local, development, test, or production.');
   });
 
   it.each(['0', '65536', '3.5', 'invalid'])(

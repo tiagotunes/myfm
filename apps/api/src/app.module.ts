@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { validateEnvironment } from './config/env.validation';
-import { HealthModule } from './modules/health/health.module';
+import { validateEnvironment } from './config/env.validation.js';
+import { HealthModule } from './modules/health/health.module.js';
 
 @Module({
   imports: [
