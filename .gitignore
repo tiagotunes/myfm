@@ -52,3 +52,6 @@ temp/
 
 # Docker local overrides
 docker-compose.override.yml
+
+# Prisma
+/src/generated/prisma
